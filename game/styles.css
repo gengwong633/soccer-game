@@ -1,0 +1,75 @@
+/* Floodlight Derby — page chrome around the canvas. The game itself
+   is drawn on the canvas; this only centres it on a dusk backdrop. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a1128;
+  color: #e6ecf8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+  background: #101d42;
+  cursor: crosshair;
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: #aab6d3;
+  text-align: center;
+}
+
+#testlog {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Screenshot tableaus (?shot=): the canvas fills the viewport exactly,
+   no page chrome, so the capture is the game and nothing else. */
+body.shot {
+  overflow: hidden;
+}
+
+body.shot .stage {
+  padding: 0;
+  gap: 0;
+  min-height: 100vh;
+}
+
+body.shot #game {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.shot .hint {
+  display: none;
+}
